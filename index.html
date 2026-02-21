@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>系统异常...</title>
+    <style>
+        body { background: #000; color: #0f0; font-family: monospace; overflow: hidden; margin: 0; }
+        /* 碎屏遮罩层 */
+        .cracks {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://path-to-your-crack-image.png'); /* 你需要找一张透明碎屏素材 */
+            pointer-events: none; z-index: 100; opacity: 0.6;
+        }
+        /* 模拟手机界面 */
+        #phone-screen {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            text-shadow: 0 0 5px #0f0; transition: all 0.5s;
+        }
+        .glitch { animation: glitch-anim 0.2s infinite alternate; }
+        @keyframes glitch-anim {
+            0% { transform: translate(0); }
+            100% { transform: translate(2px, -2px); filter: hue-rotate(90deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="cracks"></div>
+    <div id="phone-screen">
+        <p id="status">[ 系统组件损坏 87% ]</p>
+        <p id="hint">滑动以解锁 (已失效)</p>
+        <div id="terminal"></div>
+    </div>
+
+    <script>
+        // 隐藏逻辑：监听键盘特定序列 (例如: 上上下下)
+        let sequence = [];
+        const secret = "ArrowUpArrowUpArrowDownArrowDown";
+        
+        document.addEventListener('keydown', (e) => {
+            sequence.push(e.key);
+            sequence = sequence.slice(-4);
+            
+            if(sequence.join('') === secret) {
+                document.getElementById('phone-screen').classList.add('glitch');
+                document.getElementById('status').innerText = "身份验证通过...";
+                setTimeout(() => {
+                    // 跳转到下一关：失踪者的相册或私信
+                    alert("你发现了一封未发出的草稿...");
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>
